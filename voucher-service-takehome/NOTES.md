@@ -37,8 +37,8 @@ I mistook `VOID` voucher as canceling the redemption, and only counted vouchers 
 
 **Which AI suggestion did you reject, and why?**
 
-Locking the campaign row, or adding a distributed lock, so three instances could not overshoot the cap. That is the right follow-up once the service shares a database. It does not fix in-memory H2.
+Locking the campaign row, or adding a distributed lock, so three instances could not overshoot the cap. That is the right follow-up once the service shares a database. But it is incorrect currently as we're using in-memory H2
 
 **What took you longest?**
 
-The existing tests share one `@SpringBootTest` database and already redeem `RAYA-0001`. As earlier test cases mutate test data and would affect subsequent test cases, I took longer than expected to keep track on this.
+The existing tests share one `@SpringBootTest` database. As earlier test cases mutate test data and would affect subsequent test cases, I took longer than expected to keep track on this.

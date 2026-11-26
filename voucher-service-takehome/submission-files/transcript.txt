@@ -1,0 +1,282 @@
+# Voucher service planning
+
+## User
+
+based on the definitions in C:\Users\Royce\Desktop\prizm-assessment\prizm-my\voucher-service-takehome\BRIEF.md C:\Users\Royce\Desktop\prizm-assessment\prizm-my\voucher-service-takehome\voucher-service\README.md 
+
+can you plan what needs tobe done
+
+## Assistant
+
+I'll read the brief and the voucher-service README first, then map that against the current code so the plan matches what's actually unfinished.
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\BRIEF.md"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\README.md"}
+```
+
+### Tool Glob File Search
+
+```
+{"targetDirectory":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome","globPattern":"**/*"}
+```
+
+## Assistant
+
+The brief is a single feature: a per-user redemption limit. I'll read the redeem path, schema, and tests so the plan matches how the service actually works.
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\java\\com\\prizm\\campaign\\service\\VoucherService.java"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\resources\\schema.sql"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\resources\\data.sql"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\java\\com\\prizm\\campaign\\model\\Campaign.java"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\java\\com\\prizm\\campaign\\model\\Redemption.java"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\java\\com\\prizm\\campaign\\controller\\VoucherController.java"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\test\\java\\com\\prizm\\campaign\\VoucherServiceTest.java"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\java\\com\\prizm\\campaign\\repository\\RedemptionRepository.java"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\java\\com\\prizm\\campaign\\dto\\RedeemResponse.java"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\resources\\application.yml"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\java\\com\\prizm\\campaign\\service\\CampaignStatsService.java"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\java\\com\\prizm\\campaign\\dto\\CampaignStats.java"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\build.gradle"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\java\\com\\prizm\\campaign\\model\\Voucher.java"}
+```
+
+## Assistant
+
+The feature is a campaign-level cap enforced on redeem. Seed data already puts `user-99` at two redemption rows on campaign 1, which matches the default limit of 2. I'll write that up as the plan.
+
+### Tool Create Plan
+
+## User
+
+the implementation is sounds. could you seperate these features into separate commits, I suggest making a separate commit for each "code changes" outlined, for example
+1. schema and seed, 2. model, 3. count, etc.
+
+## Assistant
+
+The approach stays the same. I'll split the plan so each code change lands in its own commit, in the order the feature is built.
+
+### Tool Read File V2
+
+```
+{"path":"c:\\Users\\Royce\\.cursor\\plans\\per-user_redemption_limit_c9dc3c9c.plan.md"}
+```
+
+### Tool Edit File V2
+
+### Tool Edit File V2
+
+### Tool Edit File V2
+
+## Assistant
+
+The plan now lands the feature as eight separate commits, one per step, with no squashing.
+
+1. **Schema and seed** — `max_redemptions_per_user` defaulting to 2, plus `RAYA-0007` so the at-limit test has its own code.
+2. **Model** — map the new column on `Campaign`.
+3. **Count** — `countByCampaignIdAndUserId` on `RedemptionRepository`.
+4. **Enforce** — reject the redeem before any write when the user is at the cap.
+5. **Transaction** — `@Transactional` on `redeem`.
+6. **Tests** — under the limit, at the limit, and a redeem on another campaign.
+7. **README** — one line on the redeem endpoint.
+8. **NOTES.md** — what changed, what was left alone, and the three reflection answers.
+
+Tests run after the enforcement and test commits are both in. Earlier commits are scaffolding and do not change redeem behavior yet. The AI transcript and the screen recording stay outside the commits.
+
+## User
+
+Implement the plan as specified, it is attached for your reference. Do NOT edit the plan file itself.
+
+To-do's from the plan have already been created. Do not create them again. Mark them as in_progress as you work, starting with the first one. Don't stop until you have completed all the to-dos.
+
+### Tool Get Mcp Tools
+
+```
+{"server":"cursor","toolName":"TodoWrite","toolCallId":"call-05d4d175-44c3-4749-85bd-7b5f610fc9c1-22\nfc_a2c5564c-73be-9e97-8c39-5c6229838872_0"}
+```
+
+### Tool Run Terminal Command V2
+
+### Tool Todo Write
+
+### Tool Run Terminal Command V2
+
+## Assistant
+
+The repo is clean on `main`. I'll start with the schema and seed, then commit that on its own before the model change.
+
+### Tool Edit File V2
+
+### Tool Edit File V2
+
+### Tool Edit File V2
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\resources\\schema.sql","limit":15}
+```
+
+### Tool Run Terminal Command V2
+
+### Tool Edit File V2
+
+### Tool Run Terminal Command V2
+
+### Tool Todo Write
+
+### Tool Edit File V2
+
+### Tool Edit File V2
+
+### Tool Run Terminal Command V2
+
+### Tool Todo Write
+
+### Tool Edit File V2
+
+### Tool Run Terminal Command V2
+
+### Tool Edit File V2
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\java\\com\\prizm\\campaign\\service\\VoucherService.java","limit":80}
+```
+
+### Tool Run Terminal Command V2
+
+### Tool Edit File V2
+
+### Tool Edit File V2
+
+### Tool Run Terminal Command V2
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\test\\java\\com\\prizm\\campaign\\VoucherServiceTest.java"}
+```
+
+### Tool Read File V2
+
+```
+{"path":"C:\\Users\\Royce\\Desktop\\prizm-assessment\\prizm-my\\voucher-service-takehome\\voucher-service\\src\\main\\java\\com\\prizm\\campaign\\repository\\VoucherRepository.java"}
+```
+
+### Tool Edit File V2
+
+### Tool Edit File V2
+
+### Tool Run Terminal Command V2
+
+### Tool Run Terminal Command V2
+
+### Tool Run Terminal Command V2
+
+### Tool Edit File V2
+
+### Tool Run Terminal Command V2
+
+### Tool Edit File V2
+
+### Tool Run Terminal Command V2
+
+### Tool Todo Write
+
+### Tool Todo Write
+
+## Assistant
+
+Each campaign now caps how many vouchers one user can redeem. Existing campaigns use **2**. A redeem past that cap returns `FAILED` with `User has reached the redemption limit for this campaign` and does not change the voucher, the stock, or the redemption table. A later void still counts, because voiding a voucher leaves the redemption row in place, so `user-99` is already at the cap on campaign 1 and can still redeem on campaign 2.
+
+`./gradlew test` passed.
+
+The work is eight commits on `main`, unsquashed:
+
+1. `0c6cb14` — schema and seed, including `RAYA-0007`
+2. `48c4740` — `Campaign.maxRedemptionsPerUser`
+3. `e09abb1` — `countByCampaignIdAndUserId`
+4. `a3ae88c` — reject at the cap before any write
+5. `8fae2fb` — `@Transactional` on `redeem`
+6. `f69d992` — limit tests
+7. `4f8d689` — README
+8. `e7e56ab` — `NOTES.md`
+
+`NOTES.md` includes the three reflection answers from this session. Worth a read before you submit, so they sound like you. The AI transcript and the screen recording are still yours to export and record.
